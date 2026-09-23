@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* rengler logodan goturulub. mavi = "Digital" sozunun rengi */
+@theme {
+  --font-sans: "Montserrat", Arial, sans-serif;
+
+  --color-paper: #f3f5f8;
+  --color-mist: #e5e9f0;
+  --color-ink: #0e1116;
+  --color-mute: #464e5c;
+  --color-faint: #79808f;
+  --color-line: #ccd3de;
+
+  --color-brand: #2b7fff;
+  --color-brand-ink: #1a5ed6;
+  --color-brand-dark: #154cae;
+  --color-brand-soft: #dde9ff;
+  /* --color-brand: #2d79f7;  kohne deyer, logoya tam uygun gelmirdi */
+
+  --color-error: #cf2e3f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+
+
+/* duymeleri her komponentde ayri yazmaqdan bezdim, buraya yigdim.
+   fon ucun parlaq mavini yox, tund variantini isledirem - ag yazi
+   parlaq mavinin ustunde yaxsi oxunmurdu */
+.btn {
+  display: inline-block;
+  background: var(--color-brand-ink);
+  color: #fff;
+  border: 1px solid var(--color-brand-ink);
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--color-brand-dark);
+  border-color: var(--color-brand-dark);
+}
+
+.btn:disabled {
+  background: var(--color-mist);
+  border-color: var(--color-line);
+  color: var(--color-faint);
+  cursor: not-allowed;
+}
+
+.btn-2 {
+  display: inline-block;
+  background: none;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-2:hover { background: var(--color-ink); color: var(--color-paper); }
+
+.box { border: 1px solid var(--color-ink); background: var(--color-paper); }
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--color-brand-ink);
+}
+
+/* inputlar */
+.inp {
+  width: 100%;
+  border: 1px solid var(--color-ink);
+  background: #fff;
+  padding: 11px 13px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+.inp:focus {
+  border-color: var(--color-brand);
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
