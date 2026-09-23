@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+dist
+.env
+.env*.local
+*.log
+tsconfig.tsbuildinfo
+prisma/dev.db
+.agents
+.vercel
+
+# Sentry Config File
+.env.sentry-build-plugin
