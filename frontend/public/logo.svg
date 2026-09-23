@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" fill="none">
+  <!-- Play button icon -->
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00A8E1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0073CF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Play triangle with rounded corners -->
+  <path d="M5 8 L22 25 L5 42 Z" fill="url(#grad)" rx="3"/>
+  
+  <!-- Brand text -->
+  <text x="32" y="32" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="white">
+    MOVIE<tspan fill="#00A8E1">VAULT</tspan>
+  </text>
+  
+  <!-- Tagline -->
+  <text x="32" y="46" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#999" letter-spacing="1">STREAMING</text>
+</svg>

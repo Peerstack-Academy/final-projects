@@ -1,0 +1,19 @@
+# Env
+.env
+.freebuff/
+# Python
+__pycache__/
+*.pyc
+*.sqlite3
+staticfiles/
+media/
+.venv/
+
+# Node
+node_modules/
+frontend/dist/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
