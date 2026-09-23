@@ -1,0 +1,312 @@
+/* ============================================================
+   GENERAL GOODS — design tokens
+   A general-store / ticket-counter identity: deep bottle-green
+   ground, warm paper tickets, mustard price-tag accent, a brick
+   stamp used sparingly for status marks. Cards read like price
+   tags punched from card stock, not SaaS panels.
+   ============================================================ */
+:root {
+  --ink: #16241c;        /* deep pine ground */
+  --ink-soft: #1f3227;
+  --paper: #fbf7ee;      /* ticket card stock */
+  --paper-dim: #f1ead9;
+  --charcoal: #241f18;   /* body text on paper */
+  --mustard: #e3a72b;    /* price-tag gold, primary accent */
+  --mustard-deep: #b9821a;
+  --moss: #3f6b4d;       /* secondary green */
+  --brick: #b5432d;      /* stamp / alert */
+  --line: rgba(36, 31, 24, 0.14);
+  --line-on-ink: rgba(251, 247, 238, 0.16);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  background-image:
+    radial-gradient(ellipse at top, rgba(251, 247, 238, 0.05), transparent 60%);
+  color: var(--paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--mustard);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+::selection { background: var(--mustard); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---------- layout ---------- */
+.container { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; color: var(--paper); margin: 0 0 6px; }
+.container h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+p { line-height: 1.55; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mustard);
+  margin-bottom: 10px;
+}
+.eyebrow::before { content: ""; width: 16px; height: 1px; background: var(--mustard); display: inline-block; }
+
+/* ---------- awning navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ink-soft);
+  padding: 16px 28px 22px;
+  border-bottom: 1px solid var(--line-on-ink);
+}
+.navbar::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  height: 8px;
+  background-image: repeating-linear-gradient(
+    115deg,
+    var(--mustard) 0 22px,
+    var(--paper) 22px 44px
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 96% 100%, 92% 40%, 88% 100%, 84% 40%, 80% 100%, 76% 40%, 72% 100%, 68% 40%, 64% 100%, 60% 40%, 56% 100%, 52% 40%, 48% 100%, 44% 40%, 40% 100%, 36% 40%, 32% 100%, 28% 40%, 24% 100%, 20% 40%, 16% 100%, 12% 40%, 8% 100%, 4% 40%, 0 100%);
+  opacity: 0.9;
+}
+.navbar { position: relative; }
+.navbar .brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.28rem;
+  color: var(--paper);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.navbar .brand .mark { color: var(--mustard); font-size: 1.5rem; line-height: 1; }
+.navbar .nav-links { display: flex; align-items: center; gap: 4px; }
+.navbar a.nav-link {
+  color: var(--paper);
+  opacity: 0.82;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+.navbar a.nav-link:hover { opacity: 1; background: rgba(251, 247, 238, 0.08); }
+.navbar .role-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--mustard);
+  padding: 5px 10px 4px;
+  border-radius: 999px;
+  margin-left: 10px;
+}
+
+/* ---------- buttons ---------- */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 20px;
+  background: var(--mustard);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.1);
+}
+button:hover { background: var(--mustard-deep); transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+button.secondary {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--line-on-ink);
+  box-shadow: none;
+}
+button.secondary:hover { background: rgba(251, 247, 238, 0.08); }
+
+/* On paper (light) surfaces, buttons/text need dark-mode variants */
+.card button.secondary, form button.secondary {
+  color: var(--charcoal);
+  border-color: var(--line);
+}
+.card button.secondary:hover, form button.secondary:hover { background: rgba(36,31,24,0.05); }
+
+/* ---------- forms ---------- */
+form {
+  max-width: 440px;
+  background: var(--paper);
+  color: var(--charcoal);
+  padding: 28px 26px 24px;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -18px rgba(0,0,0,0.55);
+}
+form label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 6px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  background: #fff;
+  color: var(--charcoal);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--mustard-deep); }
+.container form { margin-top: 18px; }
+.container > p { color: rgba(251,247,238,0.75); }
+.container > p a { color: var(--mustard); font-weight: 600; }
+
+/* ---------- product grid: ticket cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; margin-top: 20px; }
+
+.card {
+  position: relative;
+  background: var(--paper);
+  color: var(--charcoal);
+  border-radius: 4px 4px 10px 10px;
+  padding: 16px 16px 18px;
+  box-shadow: 0 14px 28px -16px rgba(0,0,0,0.5);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card:hover { transform: translateY(-4px) rotate(-0.3deg); box-shadow: 0 20px 34px -16px rgba(0,0,0,0.6); }
+
+/* punch hole + tear-line, the signature ticket motif */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -7px; left: 18px;
+  width: 14px; height: 14px;
+  background: var(--ink);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px var(--paper-dim);
+}
+.card .tear {
+  border-top: 1px dashed var(--line);
+  margin: 12px 0 10px;
+}
+
+.card .thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  object-fit: cover;
+  background: linear-gradient(135deg, var(--paper-dim), #e7ddc4);
+}
+.card .thumb.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: rgba(36,31,24,0.35);
+  font-size: 0.85rem;
+}
+
+.card h3 { color: var(--charcoal); font-size: 1.02rem; margin: 4px 0 2px; }
+.card .category-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+.price {
+  color: var(--brick);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.card button { width: 100%; margin-top: 12px; }
+
+/* ---------- badges / stamps ---------- */
+.badge {
+  display: inline-block;
+  padding: 5px 12px 4px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  background: rgba(63, 107, 77, 0.14);
+  color: var(--moss);
+  border: 1px solid rgba(63, 107, 77, 0.3);
+}
+.container .badge { color: var(--paper); background: rgba(227, 167, 43, 0.16); border-color: rgba(227,167,43,0.4); }
+
+/* ---------- tables: ledger ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  color: var(--charcoal);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 28px -18px rgba(0,0,0,0.5);
+}
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--moss);
+  background: var(--paper-dim);
+}
+tr:last-child td { border-bottom: none; }
+td small { color: rgba(36,31,24,0.55); font-family: var(--font-mono); }
+
+.row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.error {
+  color: #fff;
+  background: var(--brick);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin-bottom: 14px;
+  max-width: 440px;
+}
