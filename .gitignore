@@ -1,0 +1,33 @@
+# Environment
+.env
+.env.local
+
+# Local deployment helpers / secrets (Heroku API token etc.)
+.deploy/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+.pnpm-store/
+frontend/dist/
+frontend/build/
+.vite/
+*.tsbuildinfo
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Docker
+*.log
