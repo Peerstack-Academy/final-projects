@@ -1,0 +1,17 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Hanken Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 9px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes flashbg { 0% { background: var(--accent-bg); } 100% { background: transparent; } }
+@keyframes slidein { 0% { opacity: 0; transform: translateY(-7px); } 100% { opacity: 1; transform: none; } }
+@keyframes toastin { 0% { opacity: 0; transform: translateX(26px); } 100% { opacity: 1; transform: none; } }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .3; transform: scale(.85); } }
+
+.flash-bg { animation: flashbg 0.7s ease; }
+.slide-in { animation: slidein 0.35s ease; }
+.toast-in { animation: toastin 0.3s ease; }
+.pulse-dot { animation: pulse 1.6s ease infinite; }
